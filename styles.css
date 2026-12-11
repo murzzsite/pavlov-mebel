@@ -147,6 +147,14 @@ html.no3d .readout{display:none}
 .types__txt{margin-top:20px;font-size:17px;max-width:34em}
 .types__note{margin-top:clamp(28px,3vw,48px);max-width:46em;font-size:16px;color:var(--muted)}
 
+/* наши работы */
+.works__grid{columns:3;column-gap:16px;margin-top:clamp(32px,4vw,64px)}
+.work{break-inside:avoid;margin:0 0 16px;background:var(--surface)}
+.work img{width:100%;height:auto}
+.work figcaption{padding:14px 18px 18px;font-size:16px;line-height:1.45}
+@media (max-width:900px){.works__grid{columns:2;column-gap:10px}.work{margin-bottom:10px}.work figcaption{padding:10px 12px 14px;font-size:14px}}
+@media (max-width:560px){.works__grid{columns:1}.work figcaption{font-size:15px}}
+
 /* сверка */
 .check__lead{margin-top:24px;max-width:36em;font-size:clamp(1.05rem,1.3vw,1.25rem)}
 .check__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);margin-top:clamp(32px,4vw,56px);align-items:start}
