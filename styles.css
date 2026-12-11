@@ -232,7 +232,7 @@ input[type=range]{width:100%;margin:14px 0 6px;accent-color:var(--red);height:32
 
 /* breakpoints шаблона */
 @media (max-width:1180px){.nav{gap:20px}.nav a{font-size:15px}.header__inner{gap:16px}}
-@media (max-width:1100px){
+@media (max-width:1240px){
   .burger{display:block;margin-left:auto}
   .nav{position:fixed;top:var(--hdr);left:0;right:0;background:var(--bg);flex-direction:column;gap:0;margin:0;padding:8px var(--m) 24px;transform:translateY(-120%);transition:transform .35s cubic-bezier(.22,1,.36,1);visibility:hidden}
   .nav.is-open{transform:none;visibility:visible}
