@@ -40,6 +40,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/9R8HZBMDKY'
 
   /* ---------- hero: чертёж и двери ---------- */
   const art = $('#heroArt'), doorBtn = $('#doorBtn');
+  if (!art || !doorBtn) return;
   const setDoors = open => { art.classList.toggle('is-open', open); doorBtn.setAttribute('aria-pressed', open); doorBtn.textContent = open ? 'Закрыть двери' : 'Открыть двери'; };
   requestAnimationFrame(() => art.classList.add('is-in'));
   doorBtn.addEventListener('click', () => { clearTimeout(autoOpen); setDoors(!art.classList.contains('is-open')); });
