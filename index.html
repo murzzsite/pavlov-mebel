@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мебель на заказ в Москве и области: Мебельная компания «Культура пространства»</title>
+<link rel="canonical" href="https://murzzsite.github.io/pavlov-mebel/">
 <meta name="description" content="Шкафы, прихожие, гардеробные, стеллажи и библиотеки на заказ в Москве и Московской области. Фиксированная смета после замера, срок от 14 дней с гарантией по договору, доставка и монтаж включены в стоимость.">
 <meta property="og:title" content="Культура пространства: мебель на заказ, цена не вырастет после замера">
 <meta property="og:description" content="Шкафы, прихожие, гардеробные, стеллажи, библиотеки. Москва и область. Доставка и монтаж в цене, срок от 14 дней по договору.">
@@ -16,8 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"Мебельная компания «Культура пространства»","description":"Мебель на заказ: шкафы, прихожие, гардеробные, стеллажи, библиотеки","telephone":"+7 999 827-54-90","areaServed":["Москва","Московская область"]}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Блог" href="feed.xml">
 </head>
 <body>
 
@@ -33,7 +36,7 @@
       <a href="#works" data-roll>Работы</a>
       <a href="#check" data-roll>Сверить договор</a>
       <a href="#faq" data-roll>Вопросы</a>
-    </nav>
+    <!-- BLOGNAV:START --><!-- BLOGNAV:END --></nav>
     <a class="header__tel" href="tel:+79998275490">8 999 827-54-90</a>
     <a class="btn btn--small header__cta" href="#contact" data-magnetic><span>Записаться на замер</span></a>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
@@ -287,7 +290,7 @@
     <details><summary>Работаете с компаниями?</summary><div><p>Да, делаем мебель и для частных заказчиков, и для бизнеса. Опишите задачу в заявке, и мы вернёмся с вопросами по размерам и срокам.</p></div></details>
     <details><summary>В каких районах работаете?</summary><div><p>Москва и Московская область.</p></div></details>
   </div>
-</section>
+<p style="margin-top:16px"><a href="voprosy.html">Все 20 вопросов и ответов</a></p></section>
 
 <!-- ЗАЯВКА -->
 <section class="contact sec" id="contact" aria-labelledby="contactH">
@@ -320,7 +323,7 @@
           <option>Проекта нет, нужен от вас</option>
         </select>
       </label>
-      <label class="check-c"><input type="checkbox" name="consent" required><span>Согласие на обработку данных по <a href="privacy.html">политике конфиденциальности</a></span></label>
+      <label class="check-c"><input type="checkbox" name="consent" required><span><a href="consent.html" target="_blank" rel="noopener">Даю согласие на обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></span></label>
       <button class="btn btn--wide" type="submit"><span>Отправить заявку</span></button>
       <p class="form__note" id="formNote" role="status"></p>
     </form>
@@ -335,6 +338,7 @@
   </div>
 </section>
 
+<!-- BLOG:START --><!-- BLOG:END -->
 </main>
 
 <footer class="footer">

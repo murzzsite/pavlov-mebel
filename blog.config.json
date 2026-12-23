@@ -1,0 +1,38 @@
+{
+  "siteName": "Культура пространства",
+  "siteUrl": "https://murzzsite.github.io/pavlov-mebel",
+  "lang": "ru",
+  "repo": "murzzsite/pavlov-mebel",
+  "ref": "",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Полезные статьи от Культура пространства",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Мебельная компания «Культура пространства»",
+    "jobTitle": "",
+    "type": "Organization"
+  },
+  "ctaTitle": "Запишитесь на замер",
+  "ctaText": "Оставьте контакт и коротко опишите задачу; стоимость замера и условия согласуем при записи.",
+  "ctaButton": "Записаться",
+  "ctaUrl": "#contact",
+  "disclaimer": "",
+  "telegramNotify": false,
+  "cadenceDays": 3,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/voprosy.html"
+  ],
+  "indexNowKey": "25fab97c6a09d8f7e92387ec73d05648",
+  "previewSecret": "5d3201d8205589fe",
+  "theme": {
+    "accent": "var(--mk-accent)",
+    "bg": "var(--bg)",
+    "surface": "var(--surface)",
+    "ink": "var(--ink)",
+    "soft": "var(--muted)",
+    "accent-soft": "color-mix(in srgb, var(--mk-accent) 10%, #ffffff)"
+  }
+}

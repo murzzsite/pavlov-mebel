@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pavlov-mebel/blog/preview/
+
+Sitemap: https://murzzsite.github.io/pavlov-mebel/sitemap.xml
