@@ -16,7 +16,7 @@
   "ctaTitle": "Запишитесь на замер",
   "ctaText": "Оставьте контакт и коротко опишите задачу; стоимость замера и условия согласуем при записи.",
   "ctaButton": "Записаться",
-  "ctaUrl": "#contact",
+  "ctaUrl": "https://murzzsite.github.io/pavlov-mebel/#contact",
   "disclaimer": "",
   "telegramNotify": false,
   "cadenceDays": 3,
