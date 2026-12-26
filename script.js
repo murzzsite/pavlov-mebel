@@ -137,7 +137,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/9R8HZBMDKY'
   fin.addEventListener('input', nicheUpd); nicheUpd();
 
   /* ---------- форма → Cloudflare Worker → Telegram ---------- */
-  const form = $('#leadForm'), note = $('#formNote');
+  const form = $('#leadForm'), note = $('#formNote'), fallback = $('#formFallback');
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
@@ -149,8 +149,15 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/9R8HZBMDKY'
     if (!form.consent.checked) { note.textContent = 'Нужно согласие на обработку данных'; return; }
     delete payload.consent;
     btn.disabled = true; label.textContent = 'Отправляем…'; note.textContent = '';
+    fallback.hidden = true;
     try {
       const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (resp.status === 412) {
+        label.textContent = 'Запись по телефону';
+        note.textContent = 'Для записи на замер, пожалуйста, позвоните.';
+        fallback.hidden = false;
+        return;
+      }
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       label.textContent = 'Заявка отправлена';
       note.textContent = 'Спасибо! Мы перезвоним, уточним адрес и договоримся о времени замера.';
@@ -158,7 +165,8 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/9R8HZBMDKY'
     } catch (err) {
       console.error(err);
       label.textContent = 'Ошибка, попробуйте ещё раз';
-      note.textContent = 'Не удалось отправить. Позвоните: 8 999 827-54-90.';
+      note.textContent = 'Не удалось отправить заявку. Вы можете позвонить напрямую.';
+      fallback.hidden = false;
     } finally {
       setTimeout(() => { label.textContent = orig; btn.disabled = false; }, 3500);
     }
