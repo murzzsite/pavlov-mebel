@@ -1,22 +1,19 @@
 {
   "site": "https://murzzsite.github.io/pavlov-mebel",
   "updated": "2026-12-28",
-  "awaiting": [
-    {
-      "slug": "kak-sravnit-dve-smety-na-mebel",
-      "path": "articles/kak-sravnit-dve-smety-na-mebel.md",
-      "title": "Как сравнить две сметы на мебель на заказ",
-      "description": "При одинаковом внешнем виде мебели разные предложения могут включать разные материалы, фурнитуру и работы. Сравнение по одному списку позволяет увидеть, что именно входит в цену.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://murzzsite.github.io/pavlov-mebel/blog/preview/8212538529e4/kak-sravnit-dve-smety-na-mebel/"
-    }
-  ],
+  "awaiting": [],
   "scheduled": [],
   "published": [
     {
       "slug": "kak-podgotovit-nishu-k-zameru-shkafa",
       "title": "Как подготовить нишу к замеру встроенного шкафа",
       "url": "https://murzzsite.github.io/pavlov-mebel/blog/kak-podgotovit-nishu-k-zameru-shkafa/",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "kak-sravnit-dve-smety-na-mebel",
+      "title": "Как сравнить две сметы на мебель на заказ",
+      "url": "https://murzzsite.github.io/pavlov-mebel/blog/kak-sravnit-dve-smety-na-mebel/",
       "date": "2026-12-28"
     }
   ]
