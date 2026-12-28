@@ -1,15 +1,7 @@
 {
   "site": "https://murzzsite.github.io/pavlov-mebel",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "awaiting": [
-    {
-      "slug": "kak-podgotovit-nishu-k-zameru-shkafa",
-      "path": "articles/kak-podgotovit-nishu-k-zameru-shkafa.md",
-      "title": "Как подготовить нишу к замеру встроенного шкафа",
-      "description": "Что измерить и сфотографировать до замера встроенного шкафа. Чек-лист для ниши с плинтусом, розеткой или узким проходом и пример сообщения мастеру.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://murzzsite.github.io/pavlov-mebel/blog/preview/1649435f4201/kak-podgotovit-nishu-k-zameru-shkafa/"
-    },
     {
       "slug": "kak-sravnit-dve-smety-na-mebel",
       "path": "articles/kak-sravnit-dve-smety-na-mebel.md",
@@ -20,5 +12,12 @@
     }
   ],
   "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "kak-podgotovit-nishu-k-zameru-shkafa",
+      "title": "Как подготовить нишу к замеру встроенного шкафа",
+      "url": "https://murzzsite.github.io/pavlov-mebel/blog/kak-podgotovit-nishu-k-zameru-shkafa/",
+      "date": "2026-12-28"
+    }
+  ]
 }

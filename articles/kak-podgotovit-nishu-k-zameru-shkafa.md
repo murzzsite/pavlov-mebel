@@ -5,7 +5,8 @@ slug: kak-podgotovit-nishu-k-zameru-shkafa
 h1: "Как подготовить нишу к замеру встроенного шкафа"
 category: "Замер"
 author: "Мебельная компания «Культура пространства»"
-status: draft
+status: published
+date: 2026-12-28
 notified: false
 ---
 
