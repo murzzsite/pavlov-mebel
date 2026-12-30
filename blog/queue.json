@@ -1,7 +1,16 @@
 {
   "site": "https://murzzsite.github.io/pavlov-mebel",
   "updated": "2026-12-30",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "napolnenie-shkafa-v-prihozhey",
+      "path": "articles/napolnenie-shkafa-v-prihozhey.md",
+      "title": "Как спланировать наполнение шкафа в прихожей, чтобы всё нужное было под рукой",
+      "description": "Как спланировать наполнение шкафа в прихожей для одежды, обуви и хозяйственных вещей. Проверьте проект по списку и отправьте мастеру понятное задание.",
+      "reading_time": "9 мин чтения",
+      "preview_url": "https://murzzsite.github.io/pavlov-mebel/blog/preview/f3d437ed6edc/napolnenie-shkafa-v-prihozhey/"
+    }
+  ],
   "scheduled": [],
   "published": [
     {
