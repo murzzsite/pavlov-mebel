@@ -140,6 +140,26 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/9R8HZBMDKY'
   const form = $('#leadForm'), note = $('#formNote'), fallback = $('#formFallback');
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    {
+      const fields = e.currentTarget.elements;
+      if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
+      const feedback = document.getElementById('formNote');
+      const contactField = fields.phone;
+      const value = contactField.value.trim();
+      const digits = value.replace(/\D/g, '');
+      const phone = /^\+?[\d\s().–—-]+$/.test(value) && digits.length >= 8 && digits.length <= 15
+        && (!/^\+7/.test(value) || digits.length === 11);
+      if (!fields.name.value.trim()) {
+        feedback.textContent = 'Укажите, как к вам обращаться.';
+        fields.name.focus();
+        return;
+      }
+      if (!phone) {
+        feedback.textContent = 'Укажите полный номер телефона с кодом города или оператора.';
+        contactField.focus();
+        return;
+      }
+    }
     const btn = form.querySelector('button[type="submit"]');
     const label = btn.querySelector('span') || btn, orig = label.textContent;
     const payload = {};
