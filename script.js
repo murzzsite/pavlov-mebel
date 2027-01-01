@@ -138,8 +138,27 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/9R8HZBMDKY'
 
   /* ---------- форма → Cloudflare Worker → Telegram ---------- */
   const form = $('#leadForm'), note = $('#formNote'), fallback = $('#formFallback');
+  let sendingLead = false;
+  async function submitLead(options) {
+    const request = new AbortController();
+    const deadline = setTimeout(() => request.abort(), 15000);
+    sendingLead = true;
+    try {
+      const response = await fetch(LEAD_ENDPOINT, { ...options, signal: request.signal });
+      if (response.status === 412) return response;
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const receipt = await response.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
+      return response;
+    } finally {
+      clearTimeout(deadline);
+      sendingLead = false;
+    }
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sendingLead) return;
     {
       const fields = e.currentTarget.elements;
       if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
@@ -171,21 +190,20 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/9R8HZBMDKY'
     btn.disabled = true; label.textContent = 'Отправляем…'; note.textContent = '';
     fallback.hidden = true;
     try {
-      const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const resp = await submitLead({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (resp.status === 412) {
         label.textContent = 'Запись по телефону';
         note.textContent = 'Для записи на замер, пожалуйста, позвоните.';
         fallback.hidden = false;
         return;
       }
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
       label.textContent = 'Заявка отправлена';
       note.textContent = 'Спасибо! Мы перезвоним, уточним адрес и договоримся о времени замера.';
       form.reset();
     } catch (err) {
       console.error(err);
-      label.textContent = 'Ошибка, попробуйте ещё раз';
-      note.textContent = 'Не удалось отправить заявку. Вы можете позвонить напрямую.';
+      label.textContent = 'Нет подтверждения';
+      note.textContent = 'Не удалось подтвердить отправку. Данные остались в форме. Вы можете позвонить напрямую.';
       fallback.hidden = false;
     } finally {
       setTimeout(() => { label.textContent = orig; btn.disabled = false; }, 3500);
